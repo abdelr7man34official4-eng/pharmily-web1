@@ -112,8 +112,7 @@ const STUDENTS = [
   { name: "mostafa Abdullah", nickname: "", photo: "photos/mostafa-abdullah.jpg" },
   { name: "shahd rezk", nickname: "", photo: "photos/shahd-rezk.jpg" },
   { name: "momen mohamed", nickname: "", photo: "photos/momen-mohamed.jpg" },
-  { name: "eman fathy", nickname: "", photo: "photos/eman-fathy.jpg" },
-  { name: "Abdelrhman Ehab", nickname: "", photo: "" }
+  { name: "eman fathy", nickname: "", photo: "photos/eman-fathy.jpg" }
 ];
 
 // 3) الـ Journey: 6 سنين. كل سنة فيها عنوان ووصف وصور.
