@@ -1,0 +1,108 @@
+/* =========================================================
+   extras.css — (1) شاشة التحميل على شكل هيكل الصفحة (Skeleton)  (2) زرار الموسيقى
+   إضافة بس: مفيش أي حاجة في الموقع الأصلي اتغيرت. بيشتغل بنفس ألوان الثيم (دارك/لايت).
+   ========================================================= */
+
+/* ---------- 1) Skeleton splash ---------- */
+#splash{display:block;place-items:unset;overflow:hidden;-webkit-overflow-scrolling:auto}
+#splash.off *{animation:none!important}
+.sk-shell{width:min(1240px,calc(100% - 24px));margin:12px auto 0;background:linear-gradient(180deg,var(--shell1),var(--shell2));border:1px solid var(--line);border-radius:36px;padding:14px clamp(12px,2.2vw,28px) 34px;min-height:calc(100vh - 12px);min-height:calc(100dvh - 12px)}
+.sk-load{position:absolute;top:0;left:0;right:0;height:3px;overflow:hidden;z-index:2;background:rgba(var(--ga),.08)}
+.sk-load span{position:absolute;top:0;bottom:0;width:38%;border-radius:3px;background:linear-gradient(90deg,transparent,var(--g),var(--g2),transparent);animation:sk-run 1.3s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes sk-run{from{inset-inline-start:-40%}to{inset-inline-start:102%}}
+
+/* كل مربع/سطر رمادي بيلمع */
+.sk-shell i,.sk-tab i{display:block;border-radius:12px;background:linear-gradient(90deg,rgba(var(--ga),.06) 0%,rgba(var(--ga),.17) 50%,rgba(var(--ga),.06) 100%);background-size:200% 100%;animation:sk-shim 1.5s linear infinite}
+@keyframes sk-shim{from{background-position:100% 0}to{background-position:-100% 0}}
+.sk-shell .sk-r,.sk-tab .sk-r{border-radius:50%}
+.sk-h12{height:12px}.sk-h14{height:14px}.sk-h16{height:16px}
+.sk-w20{width:20%}.sk-w30{width:30%}.sk-w40{width:40%}.sk-w50{width:50%}.sk-w60{width:60%}.sk-w70{width:70%}.sk-w80{width:80%}.sk-w90{width:90%}.sk-w100{width:100%}
+
+/* الشريط العلوي */
+.sk-nav{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 22px;border-radius:99px;background:var(--navbg);border:1px solid var(--line);min-height:62px}
+.sk-logo{display:flex;align-items:center;gap:.5em;font-family:var(--display);font-weight:700;letter-spacing:.14em;font-size:1rem;color:var(--g2);margin-inline-end:18px;animation:pulse 1.8s ease-in-out infinite}
+.sk-links{display:flex;gap:10px;flex:1}
+.sk-links i{width:74px;height:14px}
+.sk-sp{flex:1}
+.sk-c{width:42px;height:42px;flex:none}
+.sk-me{width:110px;height:42px;border-radius:99px!important}
+
+/* الهيرو */
+.sk-hero{position:relative;margin-top:14px;border-radius:var(--r-xl,32px);border:1px solid var(--line);min-height:clamp(380px,56vw,560px);padding:clamp(26px,5vw,64px);display:flex;flex-direction:column;justify-content:center;gap:18px;overflow:hidden;background:rgba(var(--ga),.035)}
+.sk-hero .sk-t1{height:12px;width:min(260px,60%)}
+.sk-hero .sk-t2{height:clamp(58px,11vw,128px);width:min(560px,86%);border-radius:20px}
+.sk-hero .sk-t3{height:14px;width:min(360px,80%)}
+.sk-hero .sk-t4{height:14px;width:min(300px,66%)}
+.sk-hero .sk-tag{position:absolute;bottom:clamp(16px,3vw,28px);inset-inline-end:clamp(20px,4vw,44px);width:160px;height:32px;border-radius:99px}
+
+/* Why + stats + features */
+.sk-why{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(40px,6vw,80px)}
+.sk-col{display:grid;gap:14px;align-content:start}
+.sk-stats{display:flex;gap:clamp(14px,3vw,34px);margin-top:10px}
+.sk-stat{display:grid;gap:8px;justify-items:center}
+.sk-stat .sk-r{width:48px;height:48px}
+.sk-stat i:last-child{width:64px;height:12px}
+.sk-feat{display:flex;gap:14px;align-items:center;padding:18px;border-radius:24px;border:1px solid var(--line);background:rgba(var(--ga),.03)}
+.sk-feat+.sk-feat{margin-top:12px}
+.sk-feat .sk-tile{width:52px;height:52px;border-radius:16px;flex:none}
+.sk-feat .sk-col{flex:1}
+
+/* Latest memories */
+.sk-panel{margin-top:clamp(36px,5vw,64px);background:var(--panel);border:1px solid var(--line);border-radius:var(--r-xl,32px);padding:clamp(18px,3vw,36px)}
+.sk-rail{display:flex;gap:16px;overflow:hidden;margin-top:22px}
+.sk-card{flex:0 0 clamp(150px,22vw,250px);display:grid;gap:12px}
+.sk-card .sk-pic{aspect-ratio:4/5;border-radius:20px;width:100%}
+.sk-card .sk-row{display:flex;gap:10px;align-items:center}
+.sk-card .sk-row .sk-r{width:30px;height:30px;flex:none}
+
+/* التاببار السفلي (موبايل بس) */
+.sk-tab{display:none}
+
+@media (max-width:760px){
+  .sk-shell{width:100%;margin:0;border:0;border-radius:0;background:transparent;padding:0 max(14px,env(safe-area-inset-right,0px)) 0 max(14px,env(safe-area-inset-left,0px));min-height:100vh;min-height:100dvh}
+  .sk-nav{margin:0 calc(-1 * max(14px,env(safe-area-inset-right,0px))) 0 calc(-1 * max(14px,env(safe-area-inset-left,0px)));border-radius:0;border:0;border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 8px max(14px,env(safe-area-inset-left,0px));min-height:0;background:var(--navbg)}
+  .sk-links{display:none}
+  .sk-sp{display:block}
+  .sk-logo{margin:0;font-size:.95rem}
+  .sk-c{width:40px;height:40px}
+  .sk-me{width:40px;height:40px;border-radius:50%!important}
+  .sk-c.sk-extra{display:none}
+  .sk-hero{margin-top:12px;min-height:min(480px,62vh);border-radius:30px;padding:34px 20px}
+  .sk-hero .sk-tag{display:none}
+  .sk-why{grid-template-columns:1fr;gap:26px;margin-top:38px}
+  .sk-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .sk-panel{padding:18px;margin-top:34px}
+  .sk-card{flex-basis:44%}
+  .sk-tab{display:grid;grid-template-columns:1fr 1fr 76px 1fr 1fr;align-items:center;justify-items:center;position:fixed;z-index:3;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));height:66px;padding:0 6px;border-radius:34px;background:var(--navbg2);border:1px solid var(--line)}
+  .sk-tab .sk-r{width:24px;height:24px}
+  .sk-tab .sk-plus{width:50px;height:50px}
+}
+@media (prefers-reduced-motion:reduce){
+  .sk-shell i,.sk-tab i,.sk-logo,.sk-load span{animation:none}
+  .sk-load span{inset-inline-start:0;width:100%;opacity:.5}
+}
+
+/* ---------- 2) زرار الموسيقى ---------- */
+.music{position:fixed;z-index:175;bottom:16px;inset-inline-end:max(16px,env(safe-area-inset-right,0px));width:52px;height:52px;background:var(--navbg2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 14px 40px rgba(var(--sh),.6);color:var(--g2)}
+.music .ic{width:22px;height:22px}
+.music .m-on{display:none}
+.music.on .m-on{display:block}
+.music.on .m-off{display:none}
+.music.on{border-color:var(--g)}
+.music.on::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(var(--ga),.5);animation:m-ring 2.2s ease-out infinite;pointer-events:none}
+@keyframes m-ring{from{transform:scale(.88);opacity:.9}to{transform:scale(1.22);opacity:0}}
+.music[disabled]{opacity:.4;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){.music.on::after{animation:none;opacity:.5}}
+
+/* موبايل (بما فيهم النوتش وايفون Pro Max): فوق التاببار على اليمين، والـ party على الشمال */
+@media (max-width:760px){
+  .music{width:44px;height:44px;bottom:calc(var(--tab,92px) + var(--sab,env(safe-area-inset-bottom,0px)) + 6px);inset-inline-end:max(14px,env(safe-area-inset-right,0px))}
+  .music .ic{width:20px;height:20px}
+}
+/* شاشة الدخول: فوق على الشمال (قصاد زرار الثيم) عشان ما يغطيش الفورم */
+body:has(#auth:not([hidden])) .music{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px));inset-inline-end:auto;inset-inline-start:max(14px,env(safe-area-inset-left,0px));width:42px;height:42px}
+@media (max-height:460px) and (orientation:landscape){.music{width:40px;height:40px;bottom:10px}}
+
+/* ---------- فونت اسم صاحب الموقع (Made by) بس ---------- */
+.by-line b{font-family:"Playfair Display","Didot","Bodoni 72",Georgia,"Times New Roman",serif;font-weight:600;font-size:1.25rem;line-height:1.3;letter-spacing:.04em}
+@media (max-width:760px){.by-line b{font-size:1rem}}

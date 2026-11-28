@@ -1,0 +1,9 @@
+# GitHub Pages (Jekyll): الملفات دي ما تتنشرش على الموقع العام (إرشادات داخلية + قواعد الداتا بيز)
+exclude:
+  - FIREBASE_SETUP_AR.md
+  - ADMIN_SETUP_AR.md
+  - SECURITY_AR.md
+  - firestore.rules
+  - fonts/README.txt
+  - audio/README_AR.txt
+  - .gitattributes

@@ -109,7 +109,7 @@ async function resizeSquare(file, size, q) {
 
 /* ---------- avatars ---------- */
 const av = (name, photo, size = 44, cls = "") =>
-  `<span class="av ${cls}" style="--sz:${size}px"><span>${esc(initials(name))}</span>${photo ? `<img src="${esc(photo)}" alt="" onerror="this.remove()">` : ""}</span>`;
+  `<span class="av ${cls}" style="--sz:${size}px"><span>${esc(initials(name))}</span>${photo ? `<img src="${esc(photo)}" alt="" data-rm>` : ""}</span>`;
 const avUid = (uid, size) => { const u = users.get(uid); return u ? av(u.name, u.photo, size) : av("?", "", size); };
 
 /* =========================================================
@@ -327,7 +327,7 @@ function renderPeople() {
     const role = o.p.role, rcls = role ? ` role-${role}` : "";
     const badge = role === "admin" ? `<span class="rtag">${ic("sparkles")}Admin</span>` : role === "core" ? `<span class="rtag">${ic("sparkles")}Core Team</span>` : "";
     const fx = role ? `<span class="aura" aria-hidden="true"></span><span class="spk s1"></span><span class="spk s2"></span><span class="spk s3"></span>` : "";
-    return `<button class="st lift tilt${rcls} ${o.u ? "" : "off"}" data-act="profile" data-v="${esc(o.p.key)}">${fx}<div class="av" style="position:relative">${o.u ? '<span class="dot" title="Joined"></span>' : ""}<span>${esc(initials(o.p.name))}</span>${photo ? `<img src="${esc(photo)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</div><b>${esc(first2(o.p.name))}</b><i>${esc(nick)}</i>${badge}</button>`;
+    return `<button class="st lift tilt${rcls} ${o.u ? "" : "off"}" data-act="profile" data-v="${esc(o.p.key)}">${fx}<div class="av" style="position:relative">${o.u ? '<span class="dot" title="Joined"></span>' : ""}<span>${esc(initials(o.p.name))}</span>${photo ? `<img src="${esc(photo)}" alt="" loading="lazy" decoding="async" data-rm>` : ""}</div><b>${esc(first2(o.p.name))}</b><i>${esc(nick)}</i>${badge}</button>`;
   }).join(""));
   put($("pages"), n > 1 ? Array.from({ length: n }, (_, i) => `<button class="btn sm ${i + 1 === page ? "on" : ""}" data-p="${i + 1}">${i + 1}</button>`).join("") : "");
   $("fAll").classList.toggle("on", !filterJoined); $("fJoined").classList.toggle("on", filterJoined);
